@@ -1275,11 +1275,12 @@
 /* Wide scenes retain the compact portfolio cover, with room to breathe on detail pages. */
 .case-page--panorama {
   overflow-x: clip;
+  container-type: inline-size;
 }
 .case-page--process .case-cinematic-hero {
   position: relative;
   left: 50%;
-  width: 100vw;
+  width: 100cqw;
   max-width: none;
   transform: translateX(-50%);
   background: #020709;
