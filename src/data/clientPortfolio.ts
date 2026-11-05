@@ -13,6 +13,22 @@ export type ClientPortfolioBrief = {
 
 export const CLIENT_PORTFOLIO: ClientPortfolioBrief[] = [
   {
+    slug: "forbek-machinery",
+    name: "Forbek Machinery",
+    collection: "platforms",
+    services: [
+      "Web design",
+      "Web development",
+      "Content structure",
+      "Product presentation",
+    ],
+    tools: [],
+    url: "https://forbekmachinery.com/",
+    intro: "A clearer picture of roadside cleaning, automated.",
+    description:
+      "A website for Forbek Machinery, introducing its automated roadside litter-clearance technology through strong product imagery, a focused message and clear routes into the machine, its operation and enquiries.",
+  },
+  {
     slug: "epso",
     name: "EPSO",
     collection: "platforms",
@@ -60,9 +76,9 @@ export const CLIENT_PORTFOLIO: ClientPortfolioBrief[] = [
       "Product ownership",
     ],
     tools: ["Vite", "Supabase", "Stripe", "Lovable"],
-    intro: "A complete club and team management app, free to use.",
+    intro: "Our own product. A more connected way to run a club.",
     description:
-      "An owned product bringing club and team management together, supported by brand identity, app development, marketing and sales strategy, and ongoing support.",
+      "Our ongoing journey building Clubrovia: an owned platform connecting memberships, payments, teams and club operations, from brand identity and product design through development, marketing and support.",
     url: "https://clubrovia.com",
   },
   {

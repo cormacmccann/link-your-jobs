@@ -5,12 +5,23 @@ import { articleLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/_studio/work/$slug")({
   beforeLoad: ({ params }) => {
-    if (params.slug === "kamrok-archive") throw redirect({ to: "/illustrations", statusCode: 301 });
+    if (params.slug === "kamrok-archive")
+      throw redirect({ to: "/illustrations", statusCode: 301 });
   },
   head: ({ params }) => {
-    const data = Object.prototype.hasOwnProperty.call(PROJECT_CASES, params.slug) ? PROJECT_CASES[params.slug] : undefined;
+    const data = Object.prototype.hasOwnProperty.call(
+      PROJECT_CASES,
+      params.slug,
+    )
+      ? PROJECT_CASES[params.slug]
+      : undefined;
     if (!data) {
-      return { meta: [{ title: "Project not found | KAMROK" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [
+          { title: "Project not found | KAMROK" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     }
     const path = `/work/${params.slug}`;
     const title = `${data.name} — Case Study | KAMROK`;
@@ -19,8 +30,8 @@ export const Route = createFileRoute("/_studio/work/$slug")({
       path,
       title,
       description,
-      image: data.hero.src,
-      imageAlt: data.hero.alt,
+      image: (data.heroPanorama ?? data.hero).src,
+      imageAlt: (data.heroPanorama ?? data.hero).alt,
       type: "article",
       jsonLd: articleLd(`${data.name} — Case Study`, description, path),
     });

@@ -3,6 +3,8 @@ import { CLIENT_PORTFOLIO } from "./clientPortfolio";
 import { PORTFOLIO_CAPTURES } from "./portfolioCaptures";
 import { buildMckevittsChapters } from "./mckevittsStory";
 import { EPSO_CASE } from "./epsoStory";
+import { FORBEK_CASE } from "./forbekStory";
+import { buildClubroviaChapters } from "./clubroviaStory";
 
 export type ProjectImage = {
   src: string;
@@ -27,6 +29,7 @@ export type CaseData = {
   year?: string;
   surface: string;
   hero: ProjectImage;
+  heroPanorama?: ProjectImage;
   covers?: Partial<Record<"websites" | "designs", ProjectImage>>;
   story?: { title: string; text: string }[];
   groupGallery?: boolean;
@@ -55,7 +58,7 @@ export type CaseData = {
 export type CaseChapter = {
   id: string;
   navLabel?: string;
-  layout?: "phones";
+  layout?: "phones" | "masonry";
   eyebrow: string;
   title: string;
   paragraphs: string[];
@@ -67,6 +70,7 @@ export type CaseChapter = {
 
 export const PROJECT_CASES: Record<string, CaseData> = {
   epso: EPSO_CASE,
+  "forbek-machinery": FORBEK_CASE,
   airnean: {
     name: "Airneán",
     category: "Irish culture · Brand identity",
@@ -774,6 +778,30 @@ for (const slug of ["epso", "clubrovia"]) {
 }
 
 export const CLIENT_BRAND_COUNT = CLIENT_PORTFOLIO.length;
+for (const [slug, directory] of [
+  ["epso", "epso"],
+  ["clubrovia", "clubrovia"],
+  ["forbek-machinery", "forbek"],
+] as const) {
+  const project = PROJECT_CASES[slug]!;
+  project.heroPanorama = {
+    src: `/projects/${directory}/hero-panorama.webp`,
+    width: 1983,
+    height: 793,
+    alt: `${project.name} website on an iMac in a wide lunar landscape, with the original website screen`,
+    caption: `${project.name} — the website in our lunar portfolio setting.`,
+    kind: "website",
+  };
+}
+PROJECT_CASES["clubrovia"]!.gallery = [
+  ...(PROJECT_CASES["clubrovia"]!.gallery ?? []),
+  PORTFOLIO_CAPTURES["clubrovia"]!.hero,
+];
+PROJECT_CASES["clubrovia"]!.brief =
+  "Our own connected club-management platform: brand identity, product design, application development and the website that brings it to market.";
+PROJECT_CASES["clubrovia"]!.chapters = buildClubroviaChapters(
+  PROJECT_CASES["clubrovia"]!,
+);
 PROJECT_CASES["mckevitts"]!.chapters = buildMckevittsChapters(
   PROJECT_CASES["mckevitts"]!,
 );

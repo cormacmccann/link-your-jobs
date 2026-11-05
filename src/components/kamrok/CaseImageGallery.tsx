@@ -9,10 +9,12 @@ export default function CaseImageGallery({
   images: suppliedImages,
   name,
   groupByKind = false,
+  layout,
 }: {
   images: ProjectImage[];
   name: string;
   groupByKind?: boolean;
+  layout?: "phones" | "masonry" | undefined;
 }) {
   const { theme } = useStudioTheme();
   const source = (shot: ProjectImage) => shot.themeSources?.[theme] ?? shot.src;
@@ -92,7 +94,9 @@ export default function CaseImageGallery({
                 </div>
               </header>
             )}
-            <div className="case-gallery">
+            <div
+              className={`case-gallery${layout === "masonry" ? " case-gallery--masonry" : layout === "phones" || group.images.every((shot) => !!shot.width && shot.width <= 480 && !!shot.height && shot.height > shot.width * 1.3) ? " case-gallery--phones" : ""}`}
+            >
               {group.images.map((shot) => {
                 const index = images.indexOf(shot);
                 return (

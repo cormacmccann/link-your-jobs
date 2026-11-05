@@ -1,8 +1,8 @@
-import PortfolioImage from "@/components/kamrok/PortfolioImage";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import CaseImageGallery from "./CaseImageGallery";
 import type { CaseData } from "@/data/projects";
 import { Link } from "@/lib/router-compat";
+import CaseHero from "./CaseHero";
 
 export default function ProcessCaseStudy({ data }: { data: CaseData }) {
   return (
@@ -66,17 +66,7 @@ export default function ProcessCaseStudy({ data }: { data: CaseData }) {
           </Link>
         ))}
       </nav>
-      <figure className="process-hero">
-        <PortfolioImage
-          src={data.hero.src}
-          alt={data.hero.alt}
-          width={data.hero.width}
-          height={data.hero.height}
-          loading="eager"
-          fetchPriority="high"
-        />
-        <figcaption>{data.hero.caption}</figcaption>
-      </figure>
+      <CaseHero data={data} />
       {data.chapters?.map((chapter) => (
         <section
           className="process-chapter"
@@ -108,6 +98,7 @@ export default function ProcessCaseStudy({ data }: { data: CaseData }) {
               <CaseImageGallery
                 images={chapter.images}
                 name={`${data.name} — ${chapter.title}`}
+                layout={chapter.layout}
               />
             </div>
           )}

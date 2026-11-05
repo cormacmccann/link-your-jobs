@@ -6,13 +6,17 @@ export type ImageVariant = { src: string; width: number };
 export default function ResponsiveImage({
   variants,
   mobileMax = 840,
+  mobileVariants,
   sizes = "(max-width: 760px) 92vw, 90vw",
   ...props
 }: Omit<ComponentProps<"img">, "src" | "srcSet"> & {
   variants: ImageVariant[];
   mobileMax?: number;
+  mobileVariants?: ImageVariant[] | undefined;
 }) {
-  const mobile = variants.filter((variant) => variant.width <= mobileMax);
+  const mobile = (mobileVariants ?? variants).filter(
+    (variant) => variant.width <= mobileMax,
+  );
   const fallback =
     variants.find((variant) => variant.width >= 840) ?? variants.at(-1)!;
   const srcSet = (items: ImageVariant[]) =>

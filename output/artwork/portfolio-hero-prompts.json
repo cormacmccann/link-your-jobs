@@ -1,0 +1,25 @@
+{
+  "mode": "Built-in imagegen edits/compositing, followed by original screenshot perspective compositing as required by repository AGENTS.md",
+  "plans": [
+    {
+      "name": "epso",
+      "ref": "/Users/cormacmccann/Documents/GitHub/link-your-jobs/public/projects/epso/imac-dark.webp",
+      "prompt": "Use case: precise-object-edit. Outpaint this exact lunar iMac portfolio photograph horizontally on BOTH sides into an ultra-wide 5:2 panorama (approximately 2560x1024). Preserve the complete original 3:2 central photograph, its scale and height, the iMac, keyboard, EPSO website screen, all screen lettering and artwork, rock positions and planet horizon absolutely unchanged. Add only more naturally continuous lunar terrain, dark stars and curved blue atmospheric planet horizon at the far left and far right. Centered computer remains the hero, with spacious empty terrain either side; no new objects or text. Photoreal cinematic charcoal, silver, restrained cyan and magenta, exactly matching source. No stretch, no crop, no extra monitor, no new foreground rock obscuring screen. Output must be a much wider scene than the input."
+    },
+    {
+      "name": "clubrovia",
+      "ref": "/Users/cormacmccann/Desktop/clubrovia-imac-98d2f24a-1264-E6hA7Bop.webp",
+      "prompt": "Use case: precise-object-edit. Extend this exact Clubrovia lunar iMac image horizontally on BOTH sides into a very wide 5:2 photographic panorama approximately 2560x1024. Keep the original whole central scene the same size and height: every pixel of the Clubrovia website, computer proportions, keyboard, foreground rocks and curved planet horizon must remain visually identical. Outpaint ONLY extra lunar landscape, black starfield and softly glowing blue planet horizon far left and right, continuing the existing perspective and horizon perfectly. The computer stays centered; ample quiet lunar terrain either side. Do not crop, stretch, redesign the screen, add objects, add lettering or watermarks."
+    },
+    {
+      "name": "forbek",
+      "ref": "/Users/cormacmccann/Downloads/files/home-desktop-screen.png",
+      "prompt": "Use case: compositing. Create a premium photorealistic ultra-wide 5:2 lunar portfolio hero photograph approximately 2560x1024, consistent with KAMROK's cinematic desktop mockups: a single centered graphite and silver iMac and slim black keyboard standing on rugged moon rocks, deep black starfield and softly blue curved planetary horizon behind. The screen must show the supplied FORBEK website screenshot: dark teal, green diagonal, orange roadside machinery and headline ROADSIDE CLEANING AUTOMATED. Preserve this actual website design, logo, text and machinery, no imaginary UI. Front-facing screen with near-rectangular geometry so original screenshot can be perspective-composited accurately later. Computer fills central 45-50% of panoramic width, full monitor and stand and keyboard visible, spacious continuous terrain on BOTH sides. Restrained cyan/green rim light, realistic metal, no extra objects, no characters, no watermarks. The screen is only the supplied screenshot."
+    }
+  ],
+  "assets": [
+    "public/projects/epso/hero-panorama.webp",
+    "public/projects/clubrovia/hero-panorama.webp",
+    "public/projects/forbek/hero-panorama.webp"
+  ]
+}

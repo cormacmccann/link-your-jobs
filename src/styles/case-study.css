@@ -1271,3 +1271,95 @@
     margin-inline: auto;
   }
 }
+
+/* Wide scenes retain the compact portfolio cover, with room to breathe on detail pages. */
+.case-page--panorama {
+  overflow-x: clip;
+}
+.case-page--process .case-cinematic-hero {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  max-width: none;
+  transform: translateX(-50%);
+  background: #020709;
+}
+.case-page--process .case-cinematic-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+.case-page--process .case-cinematic-hero figcaption {
+  padding: 14px 24px 20px;
+  margin-top: 0;
+  color: #aeb9c2;
+}
+/* Real screen proportions, arranged without empty grid cells. */
+.case-page--process .case-gallery--masonry {
+  display: block;
+  columns: 2;
+  column-gap: 26px;
+}
+.case-page--process .case-gallery--masonry > figure {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 30px;
+  break-inside: avoid;
+  vertical-align: top;
+}
+.case-page--process .case-gallery--masonry .case-image-surface {
+  aspect-ratio: auto;
+  width: 100%;
+}
+.case-page--process .case-gallery--masonry img {
+  max-height: none;
+  height: auto;
+}
+.case-page--process .case-gallery--phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+.case-page--process .case-gallery--phones > figure:first-child {
+  grid-column: auto;
+}
+.case-page--process .case-gallery--phones .case-image-surface {
+  aspect-ratio: auto;
+  width: 100%;
+}
+.case-page--process .case-gallery--phones img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+@media (max-width: 700px) {
+  .case-page--process .case-gallery--masonry {
+    columns: 1;
+  }
+  .case-page--process .case-gallery--phones,
+  .case-page--process .process-images--phones .case-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+    gap: 18px 12px;
+  }
+  .case-page--process .case-gallery--phones figcaption {
+    font-size: 10px;
+    line-height: 1.6;
+    gap: 6px;
+  }
+  .case-page--process .process-images--phones .case-image-surface {
+    border-radius: 6px;
+  }
+  .case-page--process .case-cinematic-hero figcaption {
+    font-size: 10px;
+    padding-inline: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .case-page--process .case-cinematic-hero img {
+    aspect-ratio: 1264 / 848;
+  }
+}

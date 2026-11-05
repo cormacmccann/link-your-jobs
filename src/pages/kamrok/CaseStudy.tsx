@@ -36,7 +36,7 @@ export default function CaseStudy() {
 
   return (
     <div
-      className={`case-page case-page--editorial${data?.chapters ? " case-page--process" : ""}${data?.presentation ? ` case-page--${data.presentation}` : ""}`}
+      className={`case-page case-page--editorial${data?.heroPanorama ? " case-page--panorama" : ""}${data?.chapters ? " case-page--process" : ""}${data?.presentation ? ` case-page--${data.presentation}` : ""}`}
       style={{ "--case-surface": data?.surface } as CSSProperties}
     >
       <div className="case-container">
