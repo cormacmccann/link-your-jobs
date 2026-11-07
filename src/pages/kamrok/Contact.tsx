@@ -45,7 +45,7 @@ export default function Contact() {
           <div className="orbit-enquiry-pair"><div><label htmlFor="enquiry-name">Your name</label><input id="enquiry-name" value={name} onChange={event => setName(event.target.value)} autoComplete="name" required placeholder="Hello, I’m…" /></div><div><label htmlFor="enquiry-email">Email address</label><input id="enquiry-email" type="email" value={email} onChange={event => setEmail(event.target.value)} autoComplete="email" required placeholder="you@yourbusiness.com" /></div></div>
           <label htmlFor="enquiry-message">A little about your project</label><textarea id="enquiry-message" value={message} onChange={event => setMessage(event.target.value)} rows={5} required placeholder="The idea, the problem, your current website… whatever helps tell the story." />
           <p className="orbit-enquiry-hint">A deadline or budget range is useful if you have one. No formal brief needed.</p>
-          <button className="orbit-button cinematic-action" type="submit">Open email draft <ActionFeedback icon={PenLine} /></button><p className="orbit-enquiry-hint">Opens in your email app. You can review everything before sending.</p>
+          <button className="orbit-button cinematic-action" type="submit">Open email draft <ActionFeedback icon={PenLine} /></button><p className="orbit-enquiry-hint">Opens in your email app. You can review everything before sending. <a href="/privacy">How we handle your information</a>.</p>
           {draftOpened && <p className="orbit-enquiry-status" role="status">Your email app should open with the details ready. If it doesn’t, email <a href={emailLink}>cormac@kamrok.com</a> directly. Your message hasn’t been sent by this website.</p>}
         </form>
         </div>

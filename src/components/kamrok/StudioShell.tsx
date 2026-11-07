@@ -2,7 +2,7 @@ import ResponsiveImage from "./ResponsiveImage";
 import { headerImages } from "@/assets/responsive/headerImages";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "@/lib/router-compat";
-import { BookOpen, Code2, Copy, LayoutGrid, Mail, Menu, MessageCircle, Phone, Moon, Sun, Orbit, UserRound, Wrench } from "lucide-react";
+import { BookOpen, Code2, Copy, LayoutGrid, Mail, Menu, MessageCircle, Phone, Moon, Sun, Orbit, ShieldCheck, UserRound, Wrench } from "lucide-react";
 import ActionFeedback from "@/components/kamrok/ActionFeedback";
 import StudioDrawer, { type DrawerKind } from "@/components/kamrok/StudioDrawer";
 import DeferredGalaxy from "@/components/kamrok/DeferredGalaxy";
@@ -69,7 +69,7 @@ export default function StudioShell() {
           <span>© {new Date().getFullYear()} KAMROK<br />Candy Shop Digital Ltd · Dundalk, Ireland</span>
           <a className="cinematic-action" href="mailto:cormac@kamrok.com">cormac@kamrok.com <ActionFeedback icon={Mail} size={15} /></a>
           <a className="cinematic-action" href={CONTACT_TEL}>{CONTACT_PHONE} <ActionFeedback icon={Phone} size={15} /></a>
-          <nav aria-label="Footer navigation"><Link className="cinematic-action" to="/project-planner">Plan your project <ActionFeedback icon={Wrench} size={14} /></Link><Link className="cinematic-action" to="/blog">Field notes <ActionFeedback icon={BookOpen} size={14} /></Link><button className="cinematic-action" onClick={event => openDrawer("fun", event.currentTarget)}>Off-duty <ActionFeedback icon={Orbit} size={14} /></button><a className="cinematic-action" href={LOVABLE_AFFILIATE_URL} target="_blank" rel="sponsored noopener noreferrer">Try Lovable <ActionFeedback icon={Code2} size={14} /> <span className="orbit-affiliate-note">Affiliate link</span></a></nav>
+          <nav aria-label="Footer navigation"><Link className="cinematic-action" to="/project-planner">Plan your project <ActionFeedback icon={Wrench} size={14} /></Link><Link className="cinematic-action" to="/blog">Field notes <ActionFeedback icon={BookOpen} size={14} /></Link><Link className="cinematic-action" to="/privacy">Privacy <ActionFeedback icon={ShieldCheck} size={14} /></Link><button className="cinematic-action" onClick={event => openDrawer("fun", event.currentTarget)}>Off-duty <ActionFeedback icon={Orbit} size={14} /></button><a className="cinematic-action" href={LOVABLE_AFFILIATE_URL} target="_blank" rel="sponsored noopener noreferrer">Try Lovable <ActionFeedback icon={Code2} size={14} /> <span className="orbit-affiliate-note">Affiliate link</span></a></nav>
         </div>
         <nav className="studio-service-areas" aria-label="Local web design services"><span>WEB DESIGN, CLOSE TO HOME</span><Link to="/web-design-dundalk">Web design Dundalk ↗</Link><Link to="/web-design-warrenpoint">Web design Warrenpoint ↗</Link><Link to="/web-design-rostrevor">Web design Rostrevor ↗</Link><Link to="/web-design-newry">Web design Newry ↗</Link><Link to="/web-design-armagh">Web design Armagh ↗</Link><Link to="/web-design-drogheda">Web design Drogheda ↗</Link></nav>
         <div className="studio-footer-signoff"><span>DESIGN · ILLUSTRATION · DEVELOPMENT · MARKETING</span><span>54° N · 6° W</span></div>

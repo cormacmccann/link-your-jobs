@@ -17,6 +17,7 @@ import { Route as StudioAboutRouteImport } from './routes/_studio/about'
 import { Route as StudioContactRouteImport } from './routes/_studio/contact'
 import { Route as StudioIllustrationsRouteImport } from './routes/_studio/illustrations'
 import { Route as StudioLovableSavingsRouteImport } from './routes/_studio/lovable-savings'
+import { Route as StudioPrivacyRouteImport } from './routes/_studio/privacy'
 import { Route as StudioProjectPlannerRouteImport } from './routes/_studio/project-planner'
 import { Route as StudioSkillsRouteImport } from './routes/_studio/skills'
 import { Route as StudioToolsRouteImport } from './routes/_studio/tools'
@@ -74,6 +75,11 @@ const StudioIllustrationsRoute = StudioIllustrationsRouteImport.update({
 const StudioLovableSavingsRoute = StudioLovableSavingsRouteImport.update({
   id: '/lovable-savings',
   path: '/lovable-savings',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioPrivacyRoute = StudioPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => StudioRoute,
 } as any)
 const StudioProjectPlannerRoute = StudioProjectPlannerRouteImport.update({
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof StudioContactRoute
   '/illustrations': typeof StudioIllustrationsRoute
   '/lovable-savings': typeof StudioLovableSavingsRoute
+  '/privacy': typeof StudioPrivacyRoute
   '/project-planner': typeof StudioProjectPlannerRoute
   '/skills': typeof StudioSkillsRoute
   '/tools': typeof StudioToolsRouteWithChildren
@@ -212,6 +219,7 @@ export interface FileRoutesByTo {
   '/contact': typeof StudioContactRoute
   '/illustrations': typeof StudioIllustrationsRoute
   '/lovable-savings': typeof StudioLovableSavingsRoute
+  '/privacy': typeof StudioPrivacyRoute
   '/project-planner': typeof StudioProjectPlannerRoute
   '/skills': typeof StudioSkillsRoute
   '/tools': typeof StudioToolsRouteWithChildren
@@ -242,6 +250,7 @@ export interface FileRoutesById {
   '/_studio/contact': typeof StudioContactRoute
   '/_studio/illustrations': typeof StudioIllustrationsRoute
   '/_studio/lovable-savings': typeof StudioLovableSavingsRoute
+  '/_studio/privacy': typeof StudioPrivacyRoute
   '/_studio/project-planner': typeof StudioProjectPlannerRoute
   '/_studio/skills': typeof StudioSkillsRoute
   '/_studio/tools': typeof StudioToolsRouteWithChildren
@@ -273,6 +282,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/illustrations'
     | '/lovable-savings'
+    | '/privacy'
     | '/project-planner'
     | '/skills'
     | '/tools'
@@ -300,6 +310,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/illustrations'
     | '/lovable-savings'
+    | '/privacy'
     | '/project-planner'
     | '/skills'
     | '/tools'
@@ -329,6 +340,7 @@ export interface FileRouteTypes {
     | '/_studio/contact'
     | '/_studio/illustrations'
     | '/_studio/lovable-savings'
+    | '/_studio/privacy'
     | '/_studio/project-planner'
     | '/_studio/skills'
     | '/_studio/tools'
@@ -413,6 +425,13 @@ declare module '@tanstack/react-router' {
       path: '/lovable-savings'
       fullPath: '/lovable-savings'
       preLoaderRoute: typeof StudioLovableSavingsRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/privacy': {
+      id: '/_studio/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof StudioPrivacyRouteImport
       parentRoute: typeof StudioRoute
     }
     '/_studio/project-planner': {
@@ -569,6 +588,7 @@ interface StudioRouteChildren {
   StudioContactRoute: typeof StudioContactRoute
   StudioIllustrationsRoute: typeof StudioIllustrationsRoute
   StudioLovableSavingsRoute: typeof StudioLovableSavingsRoute
+  StudioPrivacyRoute: typeof StudioPrivacyRoute
   StudioProjectPlannerRoute: typeof StudioProjectPlannerRoute
   StudioSkillsRoute: typeof StudioSkillsRoute
   StudioToolsRoute: typeof StudioToolsRouteWithChildren
@@ -595,6 +615,7 @@ const StudioRouteChildren: StudioRouteChildren = {
   StudioContactRoute: StudioContactRoute,
   StudioIllustrationsRoute: StudioIllustrationsRoute,
   StudioLovableSavingsRoute: StudioLovableSavingsRoute,
+  StudioPrivacyRoute: StudioPrivacyRoute,
   StudioProjectPlannerRoute: StudioProjectPlannerRoute,
   StudioSkillsRoute: StudioSkillsRoute,
   StudioToolsRoute: StudioToolsRouteWithChildren,
