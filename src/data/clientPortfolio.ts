@@ -135,10 +135,10 @@ export const CLIENT_PORTFOLIO: ClientPortfolioBrief[] = [
       "WordPress development",
       "Full app build",
     ],
-    tools: ["Kinsta", "WordPress", "Vite", "Google"],
-    intro: "Package and offer strategy, with an app built around the demand.",
+    tools: ["Lovable", "Vite", "WordPress", "Google"],
+    intro: "A group travel marketplace built around the whole weekend.",
     description:
-      "Logo design, web design, WordPress development and a full application build, supported by package and offer strategy for the customer journey.",
+      "Rebuilt from WordPress into a group travel marketplace, weekend planner and booking platform: destination guides, a package builder, pricing for 85 package variants across 23 towns, a CRM, supplier portal and party games.",
     url: "https://thehen.ie",
   },
   {

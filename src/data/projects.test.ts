@@ -39,11 +39,14 @@ describe("Portfolio covers and complete project stories", () => {
     expect(projectImages).toContain("/projects/brand-artwork/mckevitts.jpg");
   });
 
-  it("retains website captures when a brand cover is supplied", () => {
+  it("shows TheHen.ie rebuild on iMac with the original site kept as before", () => {
     const project = PROJECT_CASES["thehenie"]!;
-    expect(getProjectCover(project, "websites").src).toContain(
-      "/site-captures/",
+    expect(getProjectCover(project, "websites").src).toBe(
+      "/projects/thehenie/imac-dark.webp",
     );
+    expect(
+      project.gallery?.some((shot) => shot.src.includes("/site-captures/thehenie/") && shot.caption.startsWith("Before")),
+    ).toBe(true);
     expect(getProjectCover(project, "designs").src).toContain(
       "/brand-artwork/",
     );

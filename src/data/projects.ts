@@ -502,21 +502,40 @@ export const PROJECT_CASES: Record<string, CaseData> = {
   },
   thehenie: {
     name: "TheHen.ie",
-    category: "Travel & experiences",
+    category: "Group travel marketplace · Booking platform",
     url: "https://thehen.ie",
-    intro: "The beginning of a great weekend.",
-    year: "2024",
+    intro: "A group travel marketplace built around the whole weekend.",
+    year: "2024 — 2026",
     surface: "#292519",
+    categories: ["websites", "apps"],
     hero: {
-      src: "/case-thumbs/thehenie.png",
-      alt: "TheHen.ie party planning website",
-      caption: "Destinations and experiences, ready to explore.",
+      src: "/projects/thehenie/imac-dark.webp",
+      alt: "The rebuilt TheHen.ie Galway destination page on an iMac on dark granite rocks in space",
+      width: 1264,
+      height: 843,
+      caption: "The rebuilt TheHen.ie, presented on iMac.",
+      kind: "website",
     },
     description: [
-      "A fresh website for a team planning hen parties across Ireland, from city weekends to coastal getaways.",
-      "An editorial feel brings the experiences to life, while clear paths through destinations and ready-made packages help groups find the right fit.",
+      "We rebuilt TheHen.ie’s WordPress site as a group travel marketplace, weekend planner and booking operations platform. An organiser can discover a town, compare real stays and activities, and build a weekend around her group.",
+      "Behind it sits a package builder, structured pricing for 25 package guides across 23 towns, a purpose-built CRM, a supplier portal, private organiser and group portals, and a live games library guests can play on the day.",
+      "We audited 221 published WordPress records and mapped 470 permanent redirects so the existing content and search footprint came with it. In an October lab audit, three public pages scored 95–96 for mobile performance and 100 for accessibility, best practices and SEO.",
     ],
-    services: ["Web design", "WordPress development", "Booking journey"],
+    services: [
+      "Product design",
+      "Marketplace & booking platform",
+      "CRM & supplier portal",
+      "Package pricing engine",
+      "WordPress migration & redirects",
+    ],
+    gallery: [
+      { src: "/projects/thehenie/homepage.webp", alt: "After: rebuilt TheHen.ie homepage with town picker", caption: "After — the new homepage starts with where you’re off to.", width: 1920, height: 1008, kind: "website" },
+      { src: "/projects/thehenie/galway-town.webp", alt: "After: Galway hen party destination guide", caption: "After — destination guides with stays, activities, itineraries and local transport.", width: 1920, height: 1200, kind: "website" },
+      { src: "/projects/thehenie/activities.webp", alt: "After: 51 hen party activities with filters", caption: "After — 51 activities, filtered by town, vibe and setting.", width: 1920, height: 1200, kind: "website" },
+      { src: "/projects/thehenie/listings-grid.webp", alt: "After: accommodation listings grid", caption: "After — real stays, compared side by side.", width: 1442, height: 900, kind: "website" },
+      { src: "/projects/thehenie/package-builder.webp", alt: "After: weekend package builder", caption: "After — the weekend builder carries every choice into the enquiry.", width: 1000, height: 624, kind: "website" },
+      { src: "/projects/thehenie/mobile-home.webp", alt: "After: TheHen.ie homepage on mobile", caption: "After — the full homepage on a phone.", width: 444, height: 1920, fit: "contain", kind: "website" },
+    ],
     next: "carlichauns",
   },
   carlichauns: {
@@ -775,6 +794,29 @@ for (const slug of ["epso", "clubrovia"]) {
     kind: "website",
   };
   project.covers = { ...project.covers, websites: project.hero };
+}
+
+// TheHen.ie keeps the original WordPress design as the "before" to its rebuild.
+{
+  const hen = PROJECT_CASES["thehenie"]!;
+  const before = [PORTFOLIO_CAPTURES["thehenie"]!.hero, ...PORTFOLIO_CAPTURES["thehenie"]!.gallery].map((shot) => ({
+    ...shot,
+    alt: `Before: ${shot.alt}`,
+    caption: `Before — the original WordPress site: ${shot.caption.toLowerCase()}`,
+  }));
+  hen.hero = {
+    src: "/projects/thehenie/imac-dark.webp",
+    alt: "The rebuilt TheHen.ie Galway destination page on an iMac on dark granite rocks in space",
+    width: 1264,
+    height: 843,
+    caption: "The rebuilt TheHen.ie, presented on iMac.",
+    kind: "website",
+  };
+  hen.covers = { ...hen.covers, websites: hen.hero };
+  hen.gallery = [
+    ...(hen.gallery ?? []).filter((shot) => shot.src.startsWith("/projects/thehenie/") && shot.src !== hen.hero.src),
+    ...before,
+  ];
 }
 
 export const CLIENT_BRAND_COUNT = CLIENT_PORTFOLIO.length;
