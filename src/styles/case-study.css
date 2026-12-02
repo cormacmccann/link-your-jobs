@@ -1297,18 +1297,23 @@
   margin-top: 0;
   color: #aeb9c2;
 }
-/* Real screen proportions, arranged without empty grid cells. */
+/* Real screen proportions, arranged in a grid that never leaves a hole. */
 .case-page--process .case-gallery--masonry {
-  display: block;
-  columns: 2;
-  column-gap: 26px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  align-items: start;
 }
 .case-page--process .case-gallery--masonry > figure {
-  display: inline-block;
-  width: 100%;
-  margin: 0 0 30px;
-  break-inside: avoid;
-  vertical-align: top;
+  margin: 0;
+  min-width: 0;
+}
+/* A masonry keeps every cell filled, so the featured first image is unfeatured here. */
+.case-page--process .case-gallery--masonry > figure:first-child {
+  grid-column: auto;
+}
+.case-page--process .case-gallery--masonry > figure:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .case-page--process .case-gallery--masonry .case-image-surface {
   aspect-ratio: auto;

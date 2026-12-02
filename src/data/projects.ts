@@ -5,6 +5,7 @@ import { buildMckevittsChapters } from "./mckevittsStory";
 import { EPSO_CASE } from "./epsoStory";
 import { FORBEK_CASE } from "./forbekStory";
 import { buildClubroviaChapters } from "./clubroviaStory";
+import { buildThehenieChapters } from "./thehenieStory";
 
 export type ProjectImage = {
   src: string;
@@ -53,6 +54,11 @@ export type CaseData = {
   outcomes?: ProjectResult[];
   collection?: "platforms" | "identity";
   tools?: string[];
+  beforeAfter?: {
+    before: ProjectImage;
+    after: ProjectImage;
+    note?: string;
+  };
   next: string;
 };
 export type CaseChapter = {
@@ -510,7 +516,7 @@ export const PROJECT_CASES: Record<string, CaseData> = {
     categories: ["websites", "apps"],
     hero: {
       src: "/projects/thehenie/imac-dark.webp",
-      alt: "The rebuilt TheHen.ie Galway destination page on an iMac on dark granite rocks in space",
+      alt: "The rebuilt TheHen.ie homepage on an iMac resting on dark granite rocks in space",
       width: 1264,
       height: 843,
       caption: "The rebuilt TheHen.ie, presented on iMac.",
@@ -535,6 +541,7 @@ export const PROJECT_CASES: Record<string, CaseData> = {
       { src: "/projects/thehenie/listings-grid.webp", alt: "After: accommodation listings grid", caption: "After — real stays, compared side by side.", width: 1442, height: 900, kind: "website" },
       { src: "/projects/thehenie/package-builder.webp", alt: "After: weekend package builder", caption: "After — the weekend builder carries every choice into the enquiry.", width: 1000, height: 624, kind: "website" },
       { src: "/projects/thehenie/mobile-home.webp", alt: "After: TheHen.ie homepage on mobile", caption: "After — the full homepage on a phone.", width: 444, height: 1920, fit: "contain", kind: "website" },
+      { src: "/projects/thehenie/mobile-county-galway.webp", alt: "After: TheHen.ie Galway listings on mobile", caption: "After — Galway stays and activities on a phone.", width: 266, height: 1920, fit: "contain", kind: "website" },
     ],
     next: "carlichauns",
   },
@@ -806,7 +813,7 @@ for (const slug of ["epso", "clubrovia"]) {
   }));
   hen.hero = {
     src: "/projects/thehenie/imac-dark.webp",
-    alt: "The rebuilt TheHen.ie Galway destination page on an iMac on dark granite rocks in space",
+    alt: "The rebuilt TheHen.ie homepage on an iMac resting on dark granite rocks in space",
     width: 1264,
     height: 843,
     caption: "The rebuilt TheHen.ie, presented on iMac.",
@@ -849,6 +856,29 @@ PROJECT_CASES["mckevitts"]!.chapters = buildMckevittsChapters(
 );
 PROJECT_CASES["mckevitts"]!.brief =
   "A connected identity and website for a family-run hotel, restaurant and bar in the heart of Carlingford.";
+PROJECT_CASES["thehenie"]!.brief =
+  "A group travel marketplace, weekend planner and booking operations platform, rebuilt around the whole weekend.";
+PROJECT_CASES["thehenie"]!.platformLabel =
+  "Marketplace, planning kit & booking platform";
+PROJECT_CASES["thehenie"]!.chapters = buildThehenieChapters(
+  PROJECT_CASES["thehenie"]!,
+);
+PROJECT_CASES["thehenie"]!.beforeAfter = {
+  before: {
+    ...PORTFOLIO_CAPTURES["thehenie"]!.hero,
+    alt: "Before: the original TheHen.ie WordPress homepage",
+    caption: "The original WordPress homepage: packages and destinations to browse.",
+  },
+  after: {
+    src: "/projects/thehenie/homepage.webp",
+    alt: "After: the rebuilt TheHen.ie homepage with the town picker",
+    caption: "The rebuilt homepage, starting with where the group is off to.",
+    width: 1920,
+    height: 1008,
+    kind: "website",
+  },
+  note: "Same towns, same business, a much shorter route from idea to enquiry. Drag the handle to see where the group-starting journey began.",
+};
 // Covers change with browsing context; the case study always keeps the full project.
 export const getProjectCover = (
   project: CaseData,

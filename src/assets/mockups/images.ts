@@ -5,9 +5,9 @@ import epso1264 from "./epso-imac-722c454c-1264.webp?no-inline";
 import clubrovia480 from "./clubrovia-imac-98d2f24a-480.webp?no-inline";
 import clubrovia840 from "./clubrovia-imac-98d2f24a-840.webp?no-inline";
 import clubrovia1264 from "./clubrovia-imac-98d2f24a-1264.webp?no-inline";
-import thehenie480 from "./thehenie-imac-a38d53d1-480.webp?no-inline";
-import thehenie840 from "./thehenie-imac-a38d53d1-840.webp?no-inline";
-import thehenie1264 from "./thehenie-imac-a38d53d1-1264.webp?no-inline";
+import thehenie480 from "./thehenie-imac-dfd0cfb5-480.webp?no-inline";
+import thehenie840 from "./thehenie-imac-dfd0cfb5-840.webp?no-inline";
+import thehenie1264 from "./thehenie-imac-dfd0cfb5-1264.webp?no-inline";
 export const imacImages = {
   "/projects/epso/imac-dark.webp": [{ src: epso480, width: 480 }, { src: epso840, width: 840 }, { src: epso1264, width: 1264 }],
   "/projects/clubrovia/imac-dark.webp": [{ src: clubrovia480, width: 480 }, { src: clubrovia840, width: 840 }, { src: clubrovia1264, width: 1264 }],

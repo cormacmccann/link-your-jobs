@@ -9,41 +9,47 @@ DESTINATION = ROOT / "src/assets/mockups"
 SCREENS = {
     "epso": [(242, 129), (1046, 105), (1046, 563), (237, 574)],
     "clubrovia": [(309, 136), (952, 152), (953, 546), (309, 555)],
-    "thehenie": [(353, 65), (953, 133), (991, 528), (386, 523)],
 }
 SOURCES = {
     "epso": "public/projects/epso/desktop-homepage.webp",
     "clubrovia": "public/projects/clubrovia/landing.webp",
-    "thehenie": "public/projects/thehenie/galway-town.webp",
+}
+# Finished scenes supplied by the studio: the display already carries the real
+# site, so the plate is published as-is rather than composited.
+FINISHED = {
+    "thehenie": "src/assets/mockups/thehenie-cinematic.jpg",
 }
 
 imports, entries = [], []
-for name, source in SOURCES.items():
-    plate = Image.open(DESTINATION / f"{name}-cinematic.jpg").convert("RGB")
-    shot = Image.open(ROOT / source).convert("RGB")
-    corners = SCREENS[name]
-    width = np.linalg.norm(np.subtract(corners[1], corners[0]))
-    height = np.linalg.norm(np.subtract(corners[3], corners[0]))
-    # Keep the screenshot's proportions and its complete width; crop only below
-    # the first viewport rather than stretching text or regenerating the artwork.
-    crop_height = round(shot.width * height / width)
-    if crop_height <= shot.height:
-        shot = shot.crop((0, 0, shot.width, crop_height))
+for name in ("epso", "clubrovia", "thehenie"):
+    if name in FINISHED:
+        plate = Image.open(ROOT / FINISHED[name]).convert("RGB")
     else:
-        # Short screenshots keep their full height and lose side margins, keeping the logo.
-        crop_width = round(shot.height * width / height)
-        left = min((shot.width - crop_width) // 2, 110)
-        shot = shot.crop((left, 0, left + crop_width, shot.height))
-    source_corners = [(0, 0), (shot.width, 0), (shot.width, shot.height), (0, shot.height)]
-    matrix, target = [], []
-    for (x, y), (u, v) in zip(corners, source_corners):
-        matrix.extend([[x, y, 1, 0, 0, 0, -u*x, -u*y], [0, 0, 0, x, y, 1, -v*x, -v*y]])
-        target.extend([u, v])
-    coefficients = np.linalg.solve(np.array(matrix), np.array(target))
-    screen = shot.transform(plate.size, Image.Transform.PERSPECTIVE, coefficients, Image.Resampling.BICUBIC)
-    mask = Image.new("L", plate.size)
-    ImageDraw.Draw(mask).polygon(corners, fill=255)
-    plate.paste(screen, (0, 0), mask)
+        plate = Image.open(DESTINATION / f"{name}-cinematic.jpg").convert("RGB")
+        shot = Image.open(ROOT / SOURCES[name]).convert("RGB")
+        corners = SCREENS[name]
+        width = np.linalg.norm(np.subtract(corners[1], corners[0]))
+        height = np.linalg.norm(np.subtract(corners[3], corners[0]))
+        # Keep the screenshot's proportions and its complete width; crop only below
+        # the first viewport rather than stretching text or regenerating the artwork.
+        crop_height = round(shot.width * height / width)
+        if crop_height <= shot.height:
+            shot = shot.crop((0, 0, shot.width, crop_height))
+        else:
+            # Short screenshots keep their full height and lose side margins, keeping the logo.
+            crop_width = round(shot.height * width / height)
+            left = min((shot.width - crop_width) // 2, 110)
+            shot = shot.crop((left, 0, left + crop_width, shot.height))
+        source_corners = [(0, 0), (shot.width, 0), (shot.width, shot.height), (0, shot.height)]
+        matrix, target = [], []
+        for (x, y), (u, v) in zip(corners, source_corners):
+            matrix.extend([[x, y, 1, 0, 0, 0, -u*x, -u*y], [0, 0, 0, x, y, 1, -v*x, -v*y]])
+            target.extend([u, v])
+        coefficients = np.linalg.solve(np.array(matrix), np.array(target))
+        screen = shot.transform(plate.size, Image.Transform.PERSPECTIVE, coefficients, Image.Resampling.BICUBIC)
+        mask = Image.new("L", plate.size)
+        ImageDraw.Draw(mask).polygon(corners, fill=255)
+        plate.paste(screen, (0, 0), mask)
     full = ROOT / f"public/projects/{name}/imac-dark.webp"
     plate.save(full, quality=90, method=6)
     digest = hashlib.sha256(plate.tobytes()).hexdigest()[:8]

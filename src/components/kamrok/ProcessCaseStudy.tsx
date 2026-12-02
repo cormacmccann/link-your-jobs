@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import CaseImageGallery from "./CaseImageGallery";
+import BeforeAfterDrawer from "./BeforeAfterDrawer";
 import type { CaseData } from "@/data/projects";
 import { Link } from "@/lib/router-compat";
 import CaseHero from "./CaseHero";
@@ -12,6 +13,7 @@ export default function ProcessCaseStudy({ data }: { data: CaseData }) {
           <p className="case-category">{data.category}</p>
           <h1>{data.name}</h1>
           <p className="process-deck">{data.intro}</p>
+          <BeforeAfterDrawer data={data} />
         </div>
         <div className="process-brief">
           <span className="process-platform">

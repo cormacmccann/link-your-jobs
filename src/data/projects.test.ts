@@ -52,6 +52,45 @@ describe("Portfolio covers and complete project stories", () => {
     );
   });
 
+  it("tells the TheHen.ie product story in masonry chapters with a before/after comparison", () => {
+    const project = PROJECT_CASES["thehenie"]!;
+    expect(project.chapters?.map((chapter) => chapter.id)).toEqual([
+      "decide",
+      "build",
+      "pricing",
+      "team",
+      "group",
+      "night",
+      "kept",
+    ]);
+    expect(
+      project.chapters?.filter((chapter) => chapter.layout === "masonry").map(
+        (chapter) => chapter.id,
+      ),
+    ).toEqual(["decide", "build", "kept"]);
+    expect(
+      project.chapters?.find((chapter) => chapter.id === "pricing")?.title,
+    ).toContain("eighty-five variants");
+    expect(
+      project.chapters?.find((chapter) => chapter.id === "kept")?.paragraphs
+        .join(" "),
+    ).toContain("470 permanent redirects");
+    const chapterImages = new Set(
+      project.chapters?.flatMap((chapter) => [
+        ...chapter.images,
+        ...(chapter.supportingImages ?? []),
+      ].map((image) => image.src)) ?? [],
+    );
+    for (const image of project.gallery ?? [])
+      expect(chapterImages.has(image.src)).toBe(true);
+    expect(project.beforeAfter?.before.src).toBe(
+      "/projects/site-captures/thehenie/homepage.jpg",
+    );
+    expect(project.beforeAfter?.after.src).toBe(
+      "/projects/thehenie/homepage.webp",
+    );
+  });
+
   it("keeps all McKevitt’s work accessible in the centred narrative and identifies WordPress", () => {
     const project = PROJECT_CASES["mckevitts"]!;
     expect(
